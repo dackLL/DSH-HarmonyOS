@@ -54,9 +54,9 @@
 
 ## 5. 清理与归档
 
-- GitHub 仅保留公开仓库 `dackLL/DSH-HarmonyOS`；旧私有仓库不再作为交付内容保留。
+- GitHub 公开交付仅保留 `dackLL/DSH-HarmonyOS`；此前创建的私有旧仓库（`dsh-harmony-clean`、`dsh-harmony`、`dshm-native`）不再属于交付内容，建议在 GitHub 设置中删除。
 - 本地保留：`~dsh-harmony/out/dsh-harmony-release-0.4.0/`（未签名 HAP、SHA256SUMS、文档副本、本阶段总结）与 `~/dsh-harmony/out/release-0.4.0-signing/`（验证摘要与日志；测试签名 HAP 已清理；个人 Profile/证书材料只保留在本机私有签名目录，不上传）。
-- 已清理本次过程中产生的临时克隆、检查仓库、临时签名 HAP 和临时 release 说明文件。
+- 已清理本次过程中产生的临时克隆、检查仓库、临时签名 HAP 和临时 release 说明文件；设备临时 HAP 已清理，设备 80 已卸载 `dev.dackll.forge` 测试包。
 
 ## 6. 使用边界（再次声明）
 
