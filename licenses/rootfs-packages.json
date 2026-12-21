@@ -1,0 +1,134 @@
+[
+  {
+    "name": "alpine-baselayout",
+    "version": "3.8.0-r0",
+    "license": "GPL-2.0-only",
+    "origin": "alpine-baselayout"
+  },
+  {
+    "name": "alpine-baselayout-data",
+    "version": "3.8.0-r0",
+    "license": "GPL-2.0-only",
+    "origin": "alpine-baselayout"
+  },
+  {
+    "name": "alpine-keys",
+    "version": "2.6-r0",
+    "license": "MIT",
+    "origin": "alpine-keys"
+  },
+  {
+    "name": "alpine-release",
+    "version": "3.25.0-r0",
+    "license": "MIT",
+    "origin": "alpine-base"
+  },
+  {
+    "name": "apk-tools",
+    "version": "3.0.11-r0",
+    "license": "GPL-2.0-only",
+    "origin": "apk-tools"
+  },
+  {
+    "name": "busybox",
+    "version": "1.38.0-r9",
+    "license": "GPL-2.0-only",
+    "origin": "busybox"
+  },
+  {
+    "name": "busybox-binsh",
+    "version": "1.38.0-r9",
+    "license": "GPL-2.0-only",
+    "origin": "busybox"
+  },
+  {
+    "name": "ca-certificates-bundle",
+    "version": "20261020-r0",
+    "license": "MPL-2.0 AND MIT",
+    "origin": "ca-certificates"
+  },
+  {
+    "name": "file",
+    "version": "5.48-r0",
+    "license": "BSD-2-Clause",
+    "origin": "file"
+  },
+  {
+    "name": "jq",
+    "version": "1.8.2-r0",
+    "license": "MIT",
+    "origin": "jq"
+  },
+  {
+    "name": "libapk",
+    "version": "3.0.11-r0",
+    "license": "GPL-2.0-only",
+    "origin": "apk-tools"
+  },
+  {
+    "name": "libcrypto3",
+    "version": "3.5.10-r0",
+    "license": "Apache-2.0",
+    "origin": "openssl"
+  },
+  {
+    "name": "libmagic",
+    "version": "5.48-r0",
+    "license": "BSD-2-Clause",
+    "origin": "file"
+  },
+  {
+    "name": "libssl3",
+    "version": "3.5.10-r0",
+    "license": "Apache-2.0",
+    "origin": "openssl"
+  },
+  {
+    "name": "musl",
+    "version": "1.2.6-r7",
+    "license": "MIT",
+    "origin": "musl"
+  },
+  {
+    "name": "musl-utils",
+    "version": "1.2.6-r7",
+    "license": "MIT AND BSD-2-Clause AND GPL-2.0-or-later",
+    "origin": "musl"
+  },
+  {
+    "name": "oniguruma",
+    "version": "6.9.10-r0",
+    "license": "BSD-2-Clause",
+    "origin": "oniguruma"
+  },
+  {
+    "name": "scanelf",
+    "version": "1.3.11-r0",
+    "license": "GPL-2.0-only",
+    "origin": "pax-utils"
+  },
+  {
+    "name": "ssl_client",
+    "version": "1.38.0-r9",
+    "license": "GPL-2.0-only",
+    "origin": "busybox"
+  },
+  {
+    "name": "unzip",
+    "version": "6.0-r16",
+    "license": "custom",
+    "origin": "unzip"
+  },
+  {
+    "name": "zip",
+    "version": "3.0-r13",
+    "license": "Info-ZIP",
+    "origin": "zip"
+  },
+  {
+    "name": "zlib",
+    "version": "1.4-r0",
+    "license": "Zlib",
+    "origin": "zlib"
+  }
+]

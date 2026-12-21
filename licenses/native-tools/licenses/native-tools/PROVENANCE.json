@@ -1,0 +1,150 @@
+{
+  "files": [
+    {
+      "name": "bash-COPYING",
+      "repository": "gitGNU/gnu_bash",
+      "ref": "master",
+      "sourceFile": "COPYING",
+      "blobSha": "94a9ed024d3859793618152ea559a168bbcbb5e2",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "bytes": 35147
+    },
+    {
+      "name": "git-COPYING",
+      "repository": "git/git",
+      "ref": "master",
+      "sourceFile": "COPYING",
+      "blobSha": "536e55524db72bd2acf175208aef4f3dfc148d42",
+      "sha256": "5b2198d1645f767585e8a88ac0499b04472164c0d2da22e75ecf97ef443ab32e",
+      "bytes": 18765
+    },
+    {
+      "name": "curl-COPYING",
+      "repository": "curl/curl",
+      "ref": "master",
+      "sourceFile": "COPYING",
+      "blobSha": "2f71d999a9c8816b9ed595fbae9c9a7b6b7ad039",
+      "sha256": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681",
+      "bytes": 1088
+    },
+    {
+      "name": "make-COPYING",
+      "repository": "mirror/make",
+      "ref": "master",
+      "sourceFile": "COPYING",
+      "blobSha": "e60008693e017bec1b4eb49c84be3898e26fcf2a",
+      "sha256": "e79e9c8a0c85d735ff98185918ec94ed7d175efc377012787aebcf3b80f0d90b",
+      "bytes": 35151
+    },
+    {
+      "name": "tar-COPYING",
+      "repository": "Distrotech/tar",
+      "ref": "master",
+      "sourceFile": "COPYING",
+      "blobSha": "94a9ed024d3859793618152ea559a168bbcbb5e2",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "bytes": 35147
+    },
+    {
+      "name": "xz-COPYING",
+      "repository": "tukaani-project/xz",
+      "ref": "master",
+      "sourceFile": "COPYING",
+      "blobSha": "ef3371389d7d45db6593a146fd9e027347f3122c",
+      "sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8",
+      "bytes": 3119
+    },
+    {
+      "name": "xz-COPYING.0BSD",
+      "repository": "tukaani-project/xz",
+      "ref": "master",
+      "sourceFile": "COPYING.0BSD",
+      "blobSha": "4322122aecf1aecff317bd50334ba206dcb9ac41",
+      "sha256": "0b01625d853911cd0e2e088dcfb743261034a091bb379246cb25a14cc4c74bf1",
+      "bytes": 607
+    },
+    {
+      "name": "xz-COPYING.GPLv2",
+      "repository": "tukaani-project/xz",
+      "ref": "master",
+      "sourceFile": "COPYING.GPLv2",
+      "blobSha": "9efa6fbc962836e243e20f7f23db062e2c077d28",
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+      "bytes": 17984
+    },
+    {
+      "name": "xz-COPYING.LGPLv2.1",
+      "repository": "tukaani-project/xz",
+      "ref": "master",
+      "sourceFile": "COPYING.LGPLv2.1",
+      "blobSha": "f6683e74e0f0130f246dbf7054f4cacc88ca84b0",
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+      "bytes": 26419
+    },
+    {
+      "name": "zstd-LICENSE",
+      "repository": "facebook/zstd",
+      "ref": "dev",
+      "sourceFile": "LICENSE",
+      "blobSha": "75800288cc243f164b9d130f125e2ffae28f8e39",
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+      "bytes": 1549
+    },
+    {
+      "name": "cares-LICENSE",
+      "repository": "c-ares/c-ares",
+      "ref": "main",
+      "sourceFile": "LICENSE.md",
+      "blobSha": "910ddded5c7a698cbf42c4819d24850aff72d744",
+      "sha256": "460f5e768fda3752ca2169a95df062578a10fb126bfd65f3b9b1a1bed2f84807",
+      "bytes": 1211
+    },
+    {
+      "name": "expat-COPYING",
+      "repository": "libexpat/libexpat",
+      "ref": "master",
+      "sourceFile": "expat/COPYING",
+      "blobSha": "c6d184a8aae845ce7bf4d195b214d8244d457f8f",
+      "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+      "bytes": 1144
+    },
+    {
+      "name": "libidn2-COPYING",
+      "repository": "libidn/libidn2",
+      "ref": "master",
+      "sourceFile": "COPYING",
+      "blobSha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "bytes": 35149
+    },
+    {
+      "name": "libidn2-COPYING.LESSERv3",
+      "repository": "libidn/libidn2",
+      "ref": "master",
+      "sourceFile": "COPYING.LESSERv3",
+      "blobSha": "0a041280bd00a9d068f503b8ee7ce35214bd24a1",
+      "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+      "bytes": 7652
+    },
+    {
+      "name": "libunistring-COPYING.LIB",
+      "repository": "gnu-mirror-unofficial/libunistring",
+      "ref": "master",
+      "sourceFile": "COPYING.LIB",
+      "blobSha": "fc8a5de7edf437cdc98a216370faf7c757279bcb",
+      "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c",
+      "bytes": 7639
+    },
+    {
+      "name": "gettext-COPYING.LIB",
+      "repository": "autotools-mirror/gettext",
+      "ref": "master",
+      "sourceFile": "gettext-runtime/intl/COPYING.LIB",
+      "blobSha": "f6683e74e0f0130f246dbf7054f4cacc88ca84b0",
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+      "bytes": 26419
+    }
+  ],
+  "scope": "upstream license text; tool build remains independently pinned to Termony artifact",
+  "notApplicationAuthorship": true
+}

@@ -1,0 +1,21 @@
+{
+  "source": "https://github.com/TermonyHQ/Termony",
+  "commit": "eec5d93d35b4909fa7d1c5c8e56bb04621a4071e",
+  "artifactReceipt": {
+    "artifactId": 15305448717,
+    "headSha": "eec5d93d35b4909fa7d1c5c8e56bb04621a4071e",
+    "sha256": "ded3e042f36eb2b695366d97a1ce368218ccb3d32448c987cb4ba2a65d1396cb",
+    "url": "https://nightly.link/TermonyHQ/Termony/workflows/hnp.yml/master/hnp.zip"
+  },
+  "commands": [
+    "bash",
+    "git",
+    "curl",
+    "make",
+    "tar",
+    "xz",
+    "zstd"
+  ],
+  "licenseNotice": "Each tool and library retains its upstream copyright/license; this is not DSH-authored code.",
+  "gitBuildCaveat": "Upstream builds Git NO_PTHREADS; native ABI is not proof of best pack concurrency."
+}
