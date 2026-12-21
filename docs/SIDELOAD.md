@@ -1,6 +1,8 @@
 # DSH HarmonyOS 0.4.0 — unsigned release package (sideload)
 
 > 非官方社区移植，与 DeepSeek 无关联；仅用于技术交流与个人测试，请使用自己的华为开发者账号和设备签名。
+>
+> **免责声明：本应用仅供技术交流与学习；使用期间设备发生任何问题，或侧载/安装过程中出现任何问题，均与本项目及作者无关，风险由使用者自行承担。你可以自行选择从第三方渠道下载/使用其他软件或第三方签名/侧载工具。**
 
 - Asset: `DSH-HarmonyOS-0.4.0-unsigned.hap`
 - Package: `dev.dackll.forge` / vendor `dackll` / app label `DSH HarmonyOS` / versionName `0.4.0` / versionCode `149`
