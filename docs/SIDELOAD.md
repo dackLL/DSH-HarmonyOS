@@ -7,9 +7,11 @@
 - Asset: `DSH-HarmonyOS-0.4.2-unsigned.hap`
 - Package: `dev.dackll.forge` / vendor `dackll` / app label `DSH HarmonyOS` / versionName `0.4.2` / versionCode `151`
 - Build: Release (`debug=false`, `buildMode=release`, phone)
-- SHA-256: `f93803c94917aab2754d92110c6a23526a8362d3fca5340777cc3f00d227585d`
+- SHA-256: `96a3c7b9a5998e3ac9e6de9c46e36890281c7ba0c74902d43bacd027afcd6f0b`
 
 > 已安装 0.4.0（versionCode 149，同包名 `dev.dackll.forge`）的用户可直接在轻启·安装器更新，或使用同一签名证书/Profile 覆盖安装 0.4.2，保留应用私有数据。
+>
+> 覆盖安装为完整 HAP 替换（非增量差分包）；0.4.2 启动后会自动清理旧 0.4.0 运行时目录与旧解析缓存，固定使用新版 `/runtimes/n`，仅保留会话/设置等用户数据。
 
 ## 侧载方式（HarmonyOS 需要设备侧/账号侧签名）
 

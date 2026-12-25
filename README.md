@@ -38,8 +38,8 @@
 | 版本 | `0.4.2` / versionCode `151` |
 | 包类型 | HarmonyOS release 未签名 HAP（`debug=false`，`buildMode=release`，phone） |
 | 发布文件 | `DSH-HarmonyOS-0.4.2-unsigned.hap` |
-| 大小 | `181,420,656` 字节（约 173 MiB） |
-| SHA-256 | `f93803c94917aab2754d92110c6a23526a8362d3fca5340777cc3f00d227585d` |
+| 大小 | `181,420,952` 字节（约 173 MiB） |
+| SHA-256 | `96a3c7b9a5998e3ac9e6de9c46e36890281c7ba0c74902d43bacd027afcd6f0b` |
 | 目标系统 | HarmonyOS，minAPIVersion / targetAPIVersion `18`，当前仅适配手机（phone） |
 | 升级兼容 | 包名保持 `dev.dackll.forge`，versionCode `151` > 0.4.0 的 `149`；同签名/轻启更新可保留用户数据 |
 | 实机验证 | HUAWEI SGT-AL10，HarmonyOS 7.0.0.130（API 26） |
@@ -184,19 +184,39 @@
 请核对 SHA-256：
 
 ```text
-f93803c94917aab2754d92110c6a23526a8362d3fca5340777cc3f00d227585d  DSH-HarmonyOS-0.4.2-unsigned.hap
+96a3c7b9a5998e3ac9e6de9c46e36890281c7ba0c74902d43bacd027afcd6f0b  DSH-HarmonyOS-0.4.2-unsigned.hap
 ```
 
 已安装 0.4.0 的用户可直接在轻启·安装器更新，或使用同一签名证书/Profile 覆盖安装 0.4.2；包名同为 `dev.dackll.forge` 且 versionCode 更高，应用私有数据会保留（外部工作区文件不受影响）。
 
-### 0.4.2 更新要点
+### 0.4.0 → 0.4.2 更新内容
 
-- 修复 pnpm 11 在共享文件系统上的 `EISDIR` 问题，并移除硬编码 store 的 pnpm wrapper。
-- 企业微信 CLI wrapper 只清理缓存/日志，保留授权配置；日志改写到临时目录。
-- 启动遥测在覆盖前保留上一份为 `dsh-startup.json.prev`；host 日志增加 ISO 时间戳。
-- 移除无实际回收动作的 sessions 占位逻辑；私有目录与编译缓存加固改为一次性 marker，避免每次启动重复遍历。
-- 完整保留 20 项权限（在原有 19 项基础上增加 `MICROPHONE`）。
-- 覆盖升级时清理旧 0.4.0 的 `/runtimes/l` 与旧模块解析缓存，固定使用新版 `/runtimes/n`，修复升级后插件页仍显示旧 UI 的问题（用户会话/设置等数据保留）。
+**核心与界面**
+
+- DSH 核心由 `0.3.0-rc.3` 升级到 `0.4.0-alpha.1`。
+- 插件管理界面更新为新版：`我的 / 发现`、插件导航、搜索插件名称、插件详情与配置页、内置/连接器/实验性插件分组等。
+- 对齐上游 0.4.0-alpha.1 的插件与连接器界面、内置/实验性插件配置及默认关闭策略。
+- 完整保留 20 项权限：在 0.4.0 的 19 项基础上增加 `MICROPHONE`（语音输入/朗读），不删减已有权限。
+
+**工具与兼容**
+
+- 内置 pnpm 升级到 11.29.1；根修共享文件系统上 `store/v11/projects` 符号链接降级为目录后二次 add/remove 触发 `EISDIR` 的问题（`replaceProjectLink` 先清理降级目录再重建链接）。
+- 移除硬编码 store 路径的 pnpm wrapper，避免隔离 store 下失效和额外 shell 开销。
+- 企业微信 CLI wrapper 只清理 `~/.config/wecom/{cache,logs}` 与 `~/.cache/wecom`，保留 `config.json`/凭证等用户配置；日志目录迁移到临时目录。
+
+**可观测性与稳定性**
+
+- 启动遥测写入新 `dsh-startup.json` 前，把上一份保留为 `dsh-startup.json.prev`。
+- host 日志每行增加 ISO 时间戳。
+- 移除 `__DSH_TRIM_SESSIONS__` 占位分支；内存治理阈值与回收日志优化，显式 GC 改为异步 major GC（可用时），避免低内存回收阻塞事件循环。
+- 私有目录与 Node 编译缓存权限加固改为一次性 marker，避免每次启动重复遍历数千文件。
+
+**覆盖升级清理（0.4.0 → 0.4.2）**
+
+- 覆盖安装为完整 HAP 替换，不是增量差分包；系统保留应用私有数据。
+- 0.4.2 启动时自动清理旧 0.4.0 运行时 `/runtimes/l`、旧命令工具 `/runtimes/commands-r081`、旧工具链 `ohos-tools-data-adc5e20f5f99e67d`、`tools-5fc5824096ae3373`，并删除旧 `esm-resolve-cache.bin` / `runtime-resolution-*`。
+- 旧运行时先改名为 `.legacy`，5 秒后异步递归删除；固定解析新版 `/runtimes/n`，修复覆盖升级后插件页仍显示旧 UI 的问题。
+- 不清理 `dsh-home` 下的会话、设置、storages 等工作区数据，不删除 `/storage/Users/currentUser/Download/` 下的用户文件。
 
 ### 为什么不能直接点击安装？
 
