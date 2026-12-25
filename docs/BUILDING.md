@@ -60,7 +60,7 @@
 ### 3.6 Python / npm / pnpm / ripgrep
 - Python 3.12：`https://www.python.org/downloads/source/`（PSF License；pip 及 vendor 许可 `licenses/native-tools-embedded/`）。
 - npm：`https://github.com/npm/cli` 或 `https://registry.npmjs.org/npm/`（Artistic-2.0）；本包内 npm 位于 `dsh-native-tools.tar.gz`。
-- pnpm 10.34.5：`https://github.com/pnpm/pnpm` 或 npm registry（MIT；依赖见 `licenses/runtime-packages.json`）。
+- pnpm 11.29.1：`https://github.com/pnpm/pnpm` 或 npm registry（MIT；依赖见 `licenses/runtime-packages.json`）。
 - ripgrep：`https://github.com/BurntSushi/ripgrep` / `@vscode/ripgrep`（MIT/Unlicense；`dsh-native-rg.tar.gz`）。
 - 复现：下载对应版本源码按各自 README 以 musl/aarch64 静态构建，放入 staging 工具目录；许可文件已保留在归档内和 `licenses/`。
 
@@ -80,7 +80,7 @@
 2. 构建 `engine/`、`native/` 产物（OHOS aarch64 `.so`），按 `runtime/carrier` 与 `resources/resfile/runtimes/` 布局放入。
 3. 用 hvigor 在 `app/` 下执行 `assembleHap -p product=default -p buildMode=release`（`app.json5`/`module.json5` 中 `debug=false`）。
 4. 将 `resources/rawfile`、`resources/resfile`（含 `dsh-opt-core.tar.zst`、`dsh-ui`、工具归档、`rootfs`、`compat-cli`）与 `libs/arm64-v8a` 放入 SDK 打包树；用 `app_packing_tool.jar --mode hap` 生成 `entry-default-unsigned.hap`。
-5. 验证未签名包：无 `META-INF` 签名条目、无签名块、包含全部 19 项权限声明；**不要**把个人证书/私钥/Profile/设备 UDID 写入包或仓库。
+5. 验证未签名包：无 `META-INF` 签名条目、无签名块、包含全部 20 项权限声明；**不要**把个人证书/私钥/Profile/设备 UDID 写入包或仓库。
 6. 使用者安装：`轻启·安装器（QSStore）` 导入未签名 HAP → 用户自己的华为开发者账号和已授权设备自动生成 debug 证书/Profile → 本地签名安装；或用 HoKit/HDC。详见 `docs/SIDELOAD.md`。
 
 ## 5. 第三方源码获取 / Source Offer
