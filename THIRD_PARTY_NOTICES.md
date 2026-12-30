@@ -89,10 +89,15 @@ project is not affiliated with or endorsed by DeepSeek or connector vendors. For
 distribution, keep a clear unofficial-port disclaimer and follow brand/trademark policies; obtain
 permission if required.
 
-## 9. Unsigned package verification (0.4.0)
+## 9. Unsigned package verification (0.4.0 / 0.4.3)
 
 `DSH-HarmonyOS-0.4.0-unsigned.hap` (`179,468,921 B`, SHA-256
 `2c059cc164b4cbce3bb2999a956e01f24ea51b9ebfad5af2bccc8cfcfa141219`): no outer/embedded HAP
 signature, no META-INF signature entries, no `.p7b`/`.p12`/`.cer` signing credentials, no private
 key, no developer/device identifiers. Contains all 19 declared permissions. Public CA trust
 stores from bundled runtimes remain.
+
+`DSH-HarmonyOS-0.4.3-unsigned.hap` (`213,933,671 B`, SHA-256
+`0dc02f731b4ef5174bd8bd577c2e567eebb3fed25a600289c906aef1cce8374d`): no HAP signing block or META-INF signature entries,
+no `.p7b`/`.p12`/`.cer` signing credentials, no private key, no developer/device identifiers.
+Contains all 20 declared permissions. Public CA trust stores from bundled runtimes remain.

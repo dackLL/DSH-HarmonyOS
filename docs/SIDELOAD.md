@@ -1,17 +1,18 @@
-# DSH HarmonyOS 0.4.2 — unsigned release package (sideload)
+# DSH HarmonyOS 0.4.3 — unsigned release package (sideload)
 
 > 非官方社区移植，与 DeepSeek 无关联；仅用于技术交流与个人测试，请使用自己的华为开发者账号和设备签名。
 >
 > **免责声明：本应用仅供技术交流与学习；使用期间设备发生任何问题，或侧载/安装过程中出现任何问题，均与本项目及作者无关，风险由使用者自行承担。你可以自行选择从第三方渠道下载/使用其他软件或第三方签名/侧载工具。**
 
-- Asset: `DSH-HarmonyOS-0.4.2-unsigned.hap`
-- Package: `dev.dackll.forge` / vendor `dackll` / app label `DSH HarmonyOS` / versionName `0.4.2` / versionCode `151`
+- Asset: `DSH-HarmonyOS-0.4.3-unsigned.hap`
+- Package: `dev.dackll.forge` / vendor `dackll` / app label `DSH HarmonyOS` / versionName `0.4.3` / versionCode `153`
 - Build: Release (`debug=false`, `buildMode=release`, phone)
-- SHA-256: `96a3c7b9a5998e3ac9e6de9c46e36890281c7ba0c74902d43bacd027afcd6f0b`
+- SHA-256: `0dc02f731b4ef5174bd8bd577c2e567eebb3fed25a600289c906aef1cce8374d`
+- Target: HarmonyOS 7.0+（API 26），minAPIVersion / targetAPIVersion `26`
 
-> 已安装 0.4.0（versionCode 149，同包名 `dev.dackll.forge`）的用户可直接在轻启·安装器更新，或使用同一签名证书/Profile 覆盖安装 0.4.2，保留应用私有数据。
+> 已安装 0.4.0（versionCode 149）或 0.4.2（versionCode 151）的用户可直接在轻启·安装器更新，或使用同一签名证书/Profile 覆盖安装 0.4.3，保留应用私有数据。
 >
-> 覆盖安装为完整 HAP 替换（非增量差分包）；0.4.2 启动后会自动清理旧 0.4.0 运行时目录与旧解析缓存，固定使用新版 `/runtimes/n`，仅保留会话/设置等用户数据。
+> 覆盖安装为完整 HAP 替换（非增量差分包）；应用私有数据（会话/设置/storages/凭据）和外部工作区/用户文档均保留。
 
 ## 侧载方式（HarmonyOS 需要设备侧/账号侧签名）
 

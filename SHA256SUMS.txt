@@ -1,1 +1,1 @@
-96a3c7b9a5998e3ac9e6de9c46e36890281c7ba0c74902d43bacd027afcd6f0b  DSH-HarmonyOS-0.4.2-unsigned.hap
+0dc02f731b4ef5174bd8bd577c2e567eebb3fed25a600289c906aef1cce8374d  DSH-HarmonyOS-0.4.3-unsigned.hap
