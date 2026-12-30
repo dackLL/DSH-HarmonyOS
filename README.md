@@ -191,25 +191,43 @@
 
 ### 0.4.2 → 0.4.3 更新内容
 
-**核心与界面**
-
-- DSH 核心升级到 `0.4.1-alpha.1`，401 个 `@deepseek-ai` 包版本与上游对齐。
-- 修复欢迎页暂态输入卡片的虚线边框闪烁。
-- 修复“设置 → 会话模式”切换：智能体/聊天/传统模式点击后立即选中，不再被旧列表响应覆盖回退；高级设置开关与“自定义”创建按钮不再因保存状态置灰闪烁；快速连续操作按队列串行写入。
-- 清理设置页遗留调试浮层。
-
-**工具与配置**
-
-- 修复 pnpm 全局安装：自动创建自定义 `PNPM_HOME/global/5`，并允许 `PNPM_HOME` 根目录 bin wrapper。
-- profile 默认依赖声明补齐 6 个 bundle（`client-ui-connectors`、`voice-input`、`read-aloud`、`session-search`、`subagent-claude-code`、`subagent-codex`），fresh profile 保持 bundles=3 / deps=23。
-- fresh profile 清理无对应 manifest 的孤儿 `cordis.patch.yml`。
-- 新增 `PATCH-MANIFEST.json`（401 packages / 8382 files 哈希清单）并打包进 HAP，发布门禁校验通过。
-
 **升级与兼容**
 
-- 覆盖安装为完整 HAP 替换（非增量差分包）；轻启/系统安装完成后保留应用私有数据（会话、设置、storages、凭据）与外部工作区文件。
-- 旧版 0.4.2 升级说明见 [`docs/RELEASE-0.4.2.md`](docs/RELEASE-0.4.2.md)。
-- 0.4.3 基于 API 26 工具链构建，目标系统 HarmonyOS 7.0+（API 26）；当前仅适配 phone。
+- 0.4.2（versionCode `151`）→ 0.4.3（versionCode `153`），包名保持 `dev.dackll.forge`；同签名/同 Profile 覆盖安装或轻启·安装器更新可保留应用私有数据（会话、设置、storages、凭据）与外部工作区文件。
+- **0.4.3 最低系统要求为 API 26（HarmonyOS 7.0+）**；0.4.2 为 API 18 构建，API 18/较旧鸿蒙设备无法安装 0.4.3，请停留在 0.4.2。
+- 覆盖安装为完整 HAP 替换（非增量差分包）；首次启动需部署新运行时，可能比普通冷启动慢。
+
+**核心与界面**
+
+- DSH 核心 `0.4.0-alpha.1` → `0.4.1-alpha.1`（401 个 `@deepseek-ai` 包与上游对齐）；随上游更新本地 Shell 提供方、会话搜索（SQLite）、`dsh-shell-local`、`dsh-tool-cua`、Claude Code / Codex 子代理、DeepSeek 账号通知、侧栏代码/文本预览、Auto 模式按回复审查、CUA 预设与 pi-ai 1.12 模型目录等。
+- 会话语义对齐上游：Web/桌面端默认智能体（PTC）模式；聊天/传统模式按上游规则显示与启用。
+- 修复“设置 → 会话模式”切换：点击后立即选中，不被旧列表响应覆盖回退；加入代次校验与进行中状态覆盖；高级设置开关与“自定义”创建按钮不再因保存状态置灰闪烁；快速连续操作串行写入，失败回滚。
+- 修复模型设置：恢复官方 `pi-ai` 同步加载，解决“添加模型提供商 / 自定义模型 API”灰色不可点与协议缺失。
+- 修复欢迎页暂态输入卡片虚线闪烁、英文“添加自定义 API”选项卡溢出、底部统计栏中英文单行/字号、深色模式冷启动白屏/闪黑；清理设置页遗留调试浮层。
+
+**工具、终端与稳定性**
+
+- 终端大输出洪峰：终端控制器增加 drain/`waitForCapacity` 背压；Host/浏览器改为字节窗口流控（1 MiB 窗口、4 KiB/项开销、单超大帧债务，浏览器 16 MiB 队列），通过 3 MB 与两次 8 MB `yes` 洪峰回归。
+- `worker_threads` 活线程硬上限 32（`DSH_WORKER_LIMIT`）；原生子进程并发上限 64 → 16 并排队；PTC/并行工具默认值对齐为 10。
+- 企业微信 CLI：修补 `openat2` SIGSYS（回退 `openat`）；wrapper 不再删除用户配置/缓存目录或劫持 `--help`。
+- `apk update`：旧默认阿里云源自动切换腾讯云镜像（自定义源不变），实测由超过 1 分钟降至约 2.6 秒。
+- pnpm 全局安装：自动创建 `$PNPM_HOME/global/5`，允许 `PNPM_HOME` 根目录 bin wrapper。
+- profile 默认依赖补齐 6 个 bundle（`client-ui-connectors`、`voice-input`、`read-aloud`、`session-search`、`subagent-claude-code`、`subagent-codex`），fresh profile 保持 bundles=3 / deps=23；fresh profile 清理无 manifest 的孤儿 `cordis.patch.yml`。
+- 安全默认值：默认审批 `ask`、默认沙箱 `workspace-write`，`danger-full-access` 审批也改为 `ask`；本地凭据改为 AES-256-GCM 加密落盘（旧明文可读并自动迁移）。
+
+**平台与运行时**
+
+- 应用构建基线 API 18 → API 26（`compileSdkVersion 26.0.1.130`，ArkVM `ark24.0.0.0`），当前仅适配 phone。
+- 核心运行时改为 3 个分片 `dsh-opt-core-0/1/2.tar.zst`，移除独立 `dsh-compile-cache.tar.zst`；前端升级到 alpha1 资源（`index-v44a7eEM.js` / `index-am_p8ytg.css`）。
+- 原生运行时部署重构：新增/更新 `libdsh_deploy.so`、`libdsh_wire.so`、`libdsh_state.so`、`libdsh_tty.so`、`libdsh_exec.so`、`libdsh_require_builtin.so` 等，HAP 原生库 68 → 103 个；新增 ArkTS 部署模块并更新启动部署流程；carrier 新增清理/df/profile/session/storage 索引模块。
+- 新增 `PATCH-MANIFEST.json`（401 packages / 8382 files，1105 modified / 420 added）并打包进 HAP，发布门禁校验通过。
+
+**包卫生与验证**
+
+- 公开未签名 HAP 不含证书、私钥、Profile、设备 UDID、账号或用户数据；177 个唯一条目，无探针/日志/`.pyc` 残留；无签名块（符合未签名包预期）。
+- 同源代码 r249 / `0.4.1-alpha.1` 已在设备 80（HarmonyOS 7.0.0.130 / API 26）完成安装与启动回归；0.4.3 仅更新版本号并清理调试遗留。
+
+完整更新说明见 [`docs/RELEASE-0.4.3.md`](docs/RELEASE-0.4.3.md)；旧版 0.4.0 → 0.4.2 更新说明见 [`docs/RELEASE-0.4.2.md`](docs/RELEASE-0.4.2.md)。
 
 ### 为什么不能直接点击安装？
 
