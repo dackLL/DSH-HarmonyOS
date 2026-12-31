@@ -35,14 +35,14 @@
 |---|---|
 | 应用名称 | **DSH HarmonyOS** |
 | 包名（bundleName） | `dev.dackll.forge` |
-| 版本 | `0.4.3` / versionCode `153` |
+| 版本 | `0.4.3.2` / versionCode `154` |
 | 包类型 | HarmonyOS release 未签名 HAP（`debug=false`，`buildMode=release`，phone） |
-| 发布文件 | `DSH-HarmonyOS-0.4.3-unsigned.hap` |
-| 大小 | `213,933,671` 字节（约 204 MiB） |
-| SHA-256 | `0dc02f731b4ef5174bd8bd577c2e567eebb3fed25a600289c906aef1cce8374d` |
-| 目标系统 | HarmonyOS 7.0+（API 26），minAPIVersion / targetAPIVersion `26`，当前仅适配手机（phone） |
-| 升级兼容 | 包名保持 `dev.dackll.forge`，versionCode `153` > 0.4.2 的 `151`（及 0.4.0 的 `149`）；同签名/轻启更新可保留用户数据 |
-| 实机验证 | HUAWEI SGT-AL10，HarmonyOS 7.0.0.130（API 26） |
+| 发布文件 | `DSH-HarmonyOS-0.4.3.2-unsigned.hap` |
+| 大小 | `213,943,978` 字节（约 204 MiB） |
+| SHA-256 | `ee52edc13ab07d92d111dc1ab229fc2110c2f917d075573daf61abd0e4c1de8b` |
+| 目标系统 | HarmonyOS 7.0+（API 26），`minAPIVersion` / `targetAPIVersion` = `26.0.0`（`260000026`），当前仅适配手机（phone） |
+| 升级兼容 | 包名保持 `dev.dackll.forge`，versionCode `154` > 0.4.3 的 `153`、0.4.2 的 `151`（及 0.4.0 的 `149`）；同签名/轻启更新可保留用户数据 |
+| 实机验证 | HUAWEI SGT-AL10，HarmonyOS 7.0.0.130（API 26.0.1） |
 | 个人数据 | 包内**不含**个人证书、私钥、Profile、设备 UDID、华为账号、手机号或用户数据 |
 | 源码状态 | 第一方源码不公开；本仓库仅发布安装包、声明、第三方许可与源码提供说明 |
 
@@ -176,25 +176,32 @@
 
 ### 下载
 
-在本仓库 Latest **Release**（`v0.4.3`）下载：
+在本仓库 Latest **Release**（`v0.4.3.2`）下载：
 
-- `DSH-HarmonyOS-0.4.3-unsigned.hap`（约 214 MB）
+- `DSH-HarmonyOS-0.4.3.2-unsigned.hap`（约 214 MB）
 - `SHA256SUMS.txt`
 
 请核对 SHA-256：
 
 ```text
-0dc02f731b4ef5174bd8bd577c2e567eebb3fed25a600289c906aef1cce8374d  DSH-HarmonyOS-0.4.3-unsigned.hap
+ee52edc13ab07d92d111dc1ab229fc2110c2f917d075573daf61abd0e4c1de8b  DSH-HarmonyOS-0.4.3.2-unsigned.hap
 ```
 
-已安装 0.4.0 / 0.4.2 的用户可直接在轻启·安装器更新，或使用与旧版相同的签名证书/Profile 覆盖安装 0.4.3；包名同为 `dev.dackll.forge`，versionCode `153` 高于旧版（0.4.2 为 `151`，0.4.0 为 `149`），应用私有数据会保留（外部工作区/用户文档不受影响）。
+已安装 0.4.0 / 0.4.2 / 0.4.3 的用户可直接在轻启·安装器更新，或使用与旧版相同的签名证书/Profile 覆盖安装 0.4.3.2；包名同为 `dev.dackll.forge`，versionCode `154` 高于旧版（0.4.3 为 `153`，0.4.2 为 `151`，0.4.0 为 `149`），应用私有数据会保留（外部工作区/用户文档不受影响）。旧 0.4.3 附件已下架，请使用 0.4.3.2。
+
+### 0.4.3.2 修复更新（相对 0.4.3）
+
+- **安装兼容修复**：0.4.3 基线以 `compatibleSdkVersion=26.0.1` 构建，`minAPIVersion` / `targetAPIVersion` 为 `260001026`（26.0.1），而 HarmonyOS 7.0 仍有设备运行在 API 26.0.0（`260000026`），在轻启·安装器或覆盖升级时会出现“安装暂停 / 遇到临时问题 / 未能完成安装 / 到管理页查看任务”等失败。0.4.3.2 已将 `minAPIVersion` / `targetAPIVersion` 降至 `26.0.0`（`260000026`），`minPatchAPIVersion` / `targetPatchAPIVersion` 置 `0`。
+- **工作区文档预览修复**：修复原生 carrier 二进制 RPC 结果 `Uint8Array` 与 Node `Buffer` JSON 未按标准 `Blob`/`$dshBytes` 传输，以及 ArkWeb 7.0 PDF.js 6 Worker realm 缺少 Map/WeakMap `getOrInsert{,Computed}` 与 `Math.sumPrecise` 导致 LibreOffice 生成的含内嵌字体 PDF 显示“PDF 第 1 页无法显示”的问题；HTML/PDF/PNG/XLSX/DOCX 预览已在设备 80 验证。
+- **版本号**：`0.4.3.2` / versionCode `154`（高于 0.4.3 的 `153`），同签名/轻启更新可保留用户数据。
+- 0.4.2 → 0.4.3 的全部变更仍保留，详见 [`docs/RELEASE-0.4.3.2.md`](docs/RELEASE-0.4.3.2.md) 与 [`docs/RELEASE-0.4.3.md`](docs/RELEASE-0.4.3.md)。
 
 ### 0.4.2 → 0.4.3 更新内容
 
 **升级与兼容**
 
 - 0.4.2（versionCode `151`）→ 0.4.3（versionCode `153`），包名保持 `dev.dackll.forge`；同签名/同 Profile 覆盖安装或轻启·安装器更新可保留应用私有数据（会话、设置、storages、凭据）与外部工作区文件。
-- **0.4.3 最低系统要求为 API 26（HarmonyOS 7.0+）**；0.4.2 为 API 18 构建，API 18/较旧鸿蒙设备无法安装 0.4.3，请停留在 0.4.2。
+- **0.4.3.2 最低系统要求为 API 26（HarmonyOS 7.0+，API 26.0.0 / `260000026` 及以上）**；0.4.2 为 API 18 构建，API 18/较旧鸿蒙设备无法安装 0.4.3.2，请停留在 0.4.2。
 - 覆盖安装为完整 HAP 替换（非增量差分包）；首次启动需部署新运行时，可能比普通冷启动慢。
 
 **核心与界面**
@@ -227,7 +234,7 @@
 - 公开未签名 HAP 不含证书、私钥、Profile、设备 UDID、账号或用户数据；177 个唯一条目，无探针/日志/`.pyc` 残留；无签名块（符合未签名包预期）。
 - 同源代码 r249 / `0.4.1-alpha.1` 已在设备 80（HarmonyOS 7.0.0.130 / API 26）完成安装与启动回归；0.4.3 仅更新版本号并清理调试遗留。
 
-完整更新说明见 [`docs/RELEASE-0.4.3.md`](docs/RELEASE-0.4.3.md)；旧版 0.4.0 → 0.4.2 更新说明见 [`docs/RELEASE-0.4.2.md`](docs/RELEASE-0.4.2.md)。
+完整更新说明见 [`docs/RELEASE-0.4.3.2.md`](docs/RELEASE-0.4.3.2.md)（0.4.2 → 0.4.3 历史说明见 [`docs/RELEASE-0.4.3.md`](docs/RELEASE-0.4.3.md)）；旧版 0.4.0 → 0.4.2 更新说明见 [`docs/RELEASE-0.4.2.md`](docs/RELEASE-0.4.2.md)。
 
 ### 为什么不能直接点击安装？
 
@@ -336,7 +343,7 @@ HarmonyOS 要求 HAP 具有有效签名。本包是**未签名 release 包**，�
 ### 8. 签名与分发限制
 
 - 仅提供未签名 HAP，没有上架 AppGallery，也没有官方签名/通用已签名包。
-- 调试 Profile 与账号/设备 UDID 绑定，有有效期；同签名证书/Profile 覆盖安装 0.4.3 可保留应用数据，不同证书/Profile 签出的包不能覆盖安装，可能需要卸载重装并丢失应用私有数据。
+- 调试 Profile 与账号/设备 UDID 绑定，有有效期；同签名证书/Profile 覆盖安装 0.4.3.2 可保留应用数据，不同证书/Profile 签出的包不能覆盖安装，可能需要卸载重装并丢失应用私有数据。
 - 本仓库只提供 release-only 分发包；**第一方源码不公开**，无法从本仓库一键重现完整构建。
 - 没有自动化更新通道、崩溃上报/遥测服务或官方技术支持。
 
